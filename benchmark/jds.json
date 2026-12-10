@@ -1,0 +1,82 @@
+[
+  {
+    "jd_id": "JD-BE-01",
+    "title": "Backend Engineer (Node.js / AWS)",
+    "min_years_exp": 2,
+    "must_have_skills": [
+      "node.js",
+      "express",
+      "postgresql",
+      "rest api",
+      "aws",
+      "docker"
+    ],
+    "nice_to_have_skills": [
+      "redis",
+      "graphql",
+      "ci/cd",
+      "microservices",
+      "typescript"
+    ]
+  },
+  {
+    "jd_id": "JD-FE-02",
+    "title": "Frontend Developer (React)",
+    "min_years_exp": 1,
+    "must_have_skills": [
+      "react",
+      "javascript",
+      "typescript",
+      "html",
+      "css",
+      "tailwind"
+    ],
+    "nice_to_have_skills": [
+      "next.js",
+      "redux",
+      "jest",
+      "figma",
+      "rest api"
+    ]
+  },
+  {
+    "jd_id": "JD-DA-03",
+    "title": "Data Analyst",
+    "min_years_exp": 2,
+    "must_have_skills": [
+      "python",
+      "sql",
+      "power bi",
+      "excel",
+      "pandas",
+      "data visualization"
+    ],
+    "nice_to_have_skills": [
+      "tableau",
+      "etl",
+      "postgresql",
+      "statistics",
+      "aws"
+    ]
+  },
+  {
+    "jd_id": "JD-DEVOPS-04",
+    "title": "Cloud & DevOps Engineer",
+    "min_years_exp": 2,
+    "must_have_skills": [
+      "aws",
+      "docker",
+      "kubernetes",
+      "terraform",
+      "linux",
+      "ci/cd"
+    ],
+    "nice_to_have_skills": [
+      "python",
+      "prometheus",
+      "grafana",
+      "ansible",
+      "jenkins"
+    ]
+  }
+]

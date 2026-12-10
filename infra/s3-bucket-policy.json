@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyInsecureTransport",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::smartcv-raw-905418039580",
+        "arn:aws:s3:::smartcv-raw-905418039580/*"
+      ],
+      "Condition": {
+        "Bool": { "aws:SecureTransport": "false" }
+      }
+    },
+    {
+      "Sid": "RestrictToOwnAccount",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::smartcv-raw-905418039580",
+        "arn:aws:s3:::smartcv-raw-905418039580/*"
+      ],
+      "Condition": {
+        "StringNotEquals": { "aws:PrincipalAccount": "905418039580" },
+        "BoolIfExists": { "aws:PrincipalIsAWSService": "false" }
+      }
+    }
+  ]
+}

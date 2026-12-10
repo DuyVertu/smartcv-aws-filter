@@ -1,0 +1,31 @@
+cv_id,jd_id,expected_label,layout,reason
+cv_001.pdf,JD-BE-01,1,1-col,Strong match for JD-BE-01: meets 2y exp and 6/6 must-have skills
+cv_002.pdf,JD-FE-02,0,1-col,Weak match for JD-FE-02: lacks core skills and has only 0y exp
+cv_003.pdf,JD-DA-03,1,1-col,Strong match for JD-DA-03: meets 5y exp and 6/6 must-have skills
+cv_004.pdf,JD-DEVOPS-04,0,1-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 0y exp
+cv_005.pdf,JD-BE-01,1,1-col,Strong match for JD-BE-01: meets 5y exp and 6/6 must-have skills
+cv_006.pdf,JD-FE-02,0,1-col,Weak match for JD-FE-02: lacks core skills and has only 0y exp
+cv_007.pdf,JD-DA-03,1,1-col,Strong match for JD-DA-03: meets 3y exp and 5/6 must-have skills
+cv_008.pdf,JD-DEVOPS-04,0,1-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 0y exp
+cv_009.pdf,JD-BE-01,1,1-col,Strong match for JD-BE-01: meets 2y exp and 6/6 must-have skills
+cv_010.pdf,JD-FE-02,0,1-col,Weak match for JD-FE-02: lacks core skills and has only 0y exp
+cv_011.pdf,JD-DA-03,1,1-col,Strong match for JD-DA-03: meets 5y exp and 6/6 must-have skills
+cv_012.pdf,JD-DEVOPS-04,0,1-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 1y exp
+cv_013.pdf,JD-BE-01,1,1-col,Strong match for JD-BE-01: meets 4y exp and 5/6 must-have skills
+cv_014.pdf,JD-FE-02,0,1-col,Weak match for JD-FE-02: lacks core skills and has only 0y exp
+cv_015.pdf,JD-DA-03,1,1-col,Strong match for JD-DA-03: meets 2y exp and 6/6 must-have skills
+cv_016.pdf,JD-DEVOPS-04,0,1-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 1y exp
+cv_017.pdf,JD-BE-01,1,1-col,Strong match for JD-BE-01: meets 3y exp and 5/6 must-have skills
+cv_018.pdf,JD-FE-02,0,1-col,Weak match for JD-FE-02: lacks core skills and has only 0y exp
+cv_019.pdf,JD-DA-03,1,1-col,Strong match for JD-DA-03: meets 2y exp and 6/6 must-have skills
+cv_020.pdf,JD-DEVOPS-04,0,1-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 1y exp
+cv_071.pdf,JD-DA-03,1,2-col,Strong match for JD-DA-03: meets 3y exp and 5/6 must-have skills
+cv_072.pdf,JD-DEVOPS-04,0,2-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 0y exp
+cv_073.pdf,JD-BE-01,1,2-col,Strong match for JD-BE-01: meets 2y exp and 6/6 must-have skills
+cv_074.pdf,JD-FE-02,0,2-col,Weak match for JD-FE-02: lacks core skills and has only 0y exp
+cv_075.pdf,JD-DA-03,1,2-col,Strong match for JD-DA-03: meets 3y exp and 6/6 must-have skills
+cv_076.pdf,JD-DEVOPS-04,0,2-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 0y exp
+cv_077.pdf,JD-BE-01,1,2-col,Strong match for JD-BE-01: meets 2y exp and 6/6 must-have skills
+cv_078.pdf,JD-FE-02,0,2-col,Weak match for JD-FE-02: lacks core skills and has only 0y exp
+cv_079.pdf,JD-DA-03,1,2-col,Strong match for JD-DA-03: meets 3y exp and 5/6 must-have skills
+cv_080.pdf,JD-DEVOPS-04,0,2-col,Weak match for JD-DEVOPS-04: lacks core skills and has only 0y exp

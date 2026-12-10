@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Id": "__default_policy_ID",
+  "Statement": [
+    {
+      "Sid": "__owner_statement",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::905418039580:root"
+      },
+      "Action": "SQS:*",
+      "Resource": "arn:aws:sqs:us-east-1:905418039580:smartcv-ingest-queue"
+    },
+    {
+      "Sid": "AllowS3SendMessage",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "s3.amazonaws.com"
+      },
+      "Action": "SQS:SendMessage",
+      "Resource": "arn:aws:sqs:us-east-1:905418039580:smartcv-ingest-queue",
+      "Condition": {
+        "ArnLike": {
+          "aws:SourceArn": "arn:aws:s3:::smartcv-raw-905418039580"
+        },
+        "StringEquals": {
+          "aws:SourceAccount": "905418039580"
+        }
+      }
+    }
+  ]
+}

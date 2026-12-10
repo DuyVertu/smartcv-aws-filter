@@ -1,0 +1,6 @@
+﻿__pycache__/
+*.pyc
+.venv/
+benchmark/sample_cvs/
+.env
+*.zip
