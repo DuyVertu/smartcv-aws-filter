@@ -1,0 +1,153 @@
+{
+  "Comment": "SmartCV async Textract extraction and weighted scoring pipeline",
+  "StartAt": "StartTextractJob",
+  "States": {
+    "StartTextractJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:textract:startDocumentTextDetection",
+      "Parameters": {
+        "DocumentLocation": {
+          "S3Object": {
+            "Bucket.$": "$.bucket",
+            "Name.$": "$.s3_key"
+          }
+        }
+      },
+      "ResultPath": "$.textractStart",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Textract.ProvisionedThroughputExceededException",
+            "Textract.ThrottlingException",
+            "Textract.LimitExceededException",
+            "States.TaskFailed"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.errorInfo",
+          "Next": "SendToDLQ"
+        }
+      ],
+      "Next": "Wait5Seconds"
+    },
+    "Wait5Seconds": {
+      "Type": "Wait",
+      "Seconds": 5,
+      "Next": "CheckTextractStatus"
+    },
+    "CheckTextractStatus": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:textract:getDocumentTextDetection",
+      "Parameters": {
+        "JobId.$": "$.textractStart.JobId",
+        "MaxResults": 1
+      },
+      "ResultPath": "$.textractCheck",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Textract.ProvisionedThroughputExceededException",
+            "Textract.ThrottlingException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.errorInfo",
+          "Next": "SendToDLQ"
+        }
+      ],
+      "Next": "IsTextractDone"
+    },
+    "IsTextractDone": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.textractCheck.JobStatus",
+          "StringEquals": "SUCCEEDED",
+          "Next": "InvokeExtractScore"
+        },
+        {
+          "Variable": "$.textractCheck.JobStatus",
+          "StringEquals": "IN_PROGRESS",
+          "Next": "Wait5Seconds"
+        }
+      ],
+      "Default": "FormatTextractFailure"
+    },
+    "InvokeExtractScore": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-1:905418039580:function:smartcv-extract-score",
+        "Payload": {
+          "cv_id.$": "$.cv_id",
+          "bucket.$": "$.bucket",
+          "s3_key.$": "$.s3_key",
+          "job_id.$": "$.textractStart.JobId",
+          "upload_time.$": "$.upload_time"
+        }
+      },
+      "ResultPath": "$.scoreResult",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.errorInfo",
+          "Next": "SendToDLQ"
+        }
+      ],
+      "End": true
+    },
+    "FormatTextractFailure": {
+      "Type": "Pass",
+      "Result": {
+        "Error": "TextractJobFailed",
+        "Cause": "Amazon Textract returned FAILED or PARTIAL_SUCCESS status"
+      },
+      "ResultPath": "$.errorInfo",
+      "Next": "SendToDLQ"
+    },
+    "SendToDLQ": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage",
+      "Parameters": {
+        "QueueUrl": "https://sqs.us-east-1.amazonaws.com/905418039580/smartcv-dlq",
+        "MessageBody": {
+          "status": "FAILED",
+          "cv_id.$": "$.cv_id",
+          "bucket.$": "$.bucket",
+          "s3_key.$": "$.s3_key",
+          "error.$": "$.errorInfo"
+        }
+      },
+      "Next": "PipelineFailed"
+    },
+    "PipelineFailed": {
+      "Type": "Fail",
+      "Error": "SmartCVPipelineError",
+      "Cause": "CV processing failed and error payload was sent to smartcv-dlq"
+    }
+  }
+}
