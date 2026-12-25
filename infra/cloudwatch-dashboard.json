@@ -1,0 +1,78 @@
+﻿{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Pipeline End-to-End Latency (ms)",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "view": "timeSeries",
+        "metrics": [
+          ["SmartCV/Pipeline", "PipelineLatencyMs", { "label": "Avg Latency (ms)", "stat": "Average" }],
+          ["...", { "label": "P95 Latency (ms)", "stat": "p95" }],
+          ["...", { "label": "Max Latency (ms)", "stat": "Maximum" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Step Functions Executions (Succeeded vs Failed)",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60,
+        "view": "timeSeries",
+        "metrics": [
+          ["AWS/States", "ExecutionsSucceeded", "StateMachineArn", "arn:aws:states:us-east-1:905418039580:stateMachine:SmartCV-Pipeline", { "color": "#2ca02c" }],
+          [".", "ExecutionsFailed", ".", ".", { "color": "#d62728" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Lambda Duration (Avg ms) & Errors",
+        "region": "us-east-1",
+        "period": 60,
+        "view": "timeSeries",
+        "metrics": [
+          ["AWS/Lambda", "Duration", "FunctionName", "smartcv-extract-score", { "stat": "Average" }],
+          [".", "Duration", ".", "smartcv-recruiter-api", { "stat": "Average" }],
+          [".", "Errors", ".", "smartcv-extract-score", { "stat": "Sum", "color": "#d62728", "yAxis": "right" }],
+          [".", "Errors", ".", "smartcv-sqs-trigger", { "stat": "Sum", "color": "#ff7f0e", "yAxis": "right" }]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "SQS Queue Depth (Ingest vs DLQ)",
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 60,
+        "view": "timeSeries",
+        "metrics": [
+          ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "smartcv-ingest-queue", { "color": "#1f77b4" }],
+          [".", ".", ".", "smartcv-dlq", { "color": "#d62728" }]
+        ]
+      }
+    }
+  ]
+}
